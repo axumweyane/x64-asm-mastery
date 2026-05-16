@@ -60,9 +60,9 @@ make -C 03-register-inspector test
 - [x] 10 — branchless-sort (Jcc vs CMOV, RDTSC bench)
 - [x] 11 — stats-engine (mean/median/stddev, pure asm)
 - [x] 12 — asm-c-library (asm↔C calling)
-- [ ] 13 — mini-interpreter (postfix VM, dispatch table)
-- [ ] 14 — elf-parser (readelf-style, pure asm)
-- [ ] 15 — simd-image-filter (BMP grayscale: scalar / SSE / AVX)
+- [x] 13 — mini-interpreter (postfix VM, dispatch table)
+- [x] 14 — elf-parser (readelf-style, pure asm)
+- [x] 15 — simd-image-filter (BMP grayscale: scalar / SSE / AVX)
 
 ### Capstones
 - [ ] 01 — tinyvm-jit (x64 JIT via `mmap(PROT_EXEC)`)
