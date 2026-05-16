@@ -9,6 +9,7 @@
 *.a
 *.lst
 *.map
+*.bmp
 
 # Per-lecture binaries (built into each NN-*/ dir)
 01-hello-world/hello_syscall
