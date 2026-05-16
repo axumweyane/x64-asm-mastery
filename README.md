@@ -49,11 +49,11 @@ make -C 03-register-inspector test
 
 ### Lectures
 - [x] 01 — hello-world (4 variants: syscall, libc, PIE, inline-asm-in-C)
-- [ ] 02 — bootloader (16-bit, BIOS INT 0x10)
-- [ ] 03 — register-inspector (GPR + RFLAGS dump)
-- [ ] 04 — float-visualizer (IEEE 754 single decomposition)
-- [ ] 05 — memory-pattern-decoder (ELF/PE/ZIP/PNG magic)
-- [ ] 06 — overflow-calculator (signed + unsigned overflow detection)
+- [x] 02 — bootloader (16-bit, BIOS INT 0x10)
+- [x] 03 — register-inspector (GPR + RFLAGS dump)
+- [x] 04 — float-visualizer (IEEE 754 single decomposition)
+- [x] 05 — memory-pattern-decoder (ELF/PE/ZIP/PNG magic)
+- [x] 06 — overflow-calculator (signed + unsigned overflow detection)
 - [ ] 07 — xor-file-encryptor (`./xorcrypt key in out`)
 - [ ] 08 — bitmap-engine (1bpp bitmap, POPCNT + TZCNT)
 - [ ] 09 — flag-watcher (REPL printing RFLAGS deltas)
