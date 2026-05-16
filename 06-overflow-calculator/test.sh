@@ -81,7 +81,11 @@ set -e
 [[ $rc -eq 1 ]] && ok "any overflow -> rc=1" || fail "expected rc=1 got $rc"
 
 # ---- challenge 128-bit -----------------------------------------------
+# ofcalc_hard exits non-zero on overflow (same convention as the
+# basic ofcalc), so command substitutions die under `set -e`. Wrap.
+set +e
 out=$(./ofcalc_hard 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF + 0x1)
+set -e
 grep -q "result  = 0x00000000000000000000000000000000" <<<"$out" \
     && ok "challenge: UINT128_MAX + 1 wraps to 0" \
     || fail "UINT128_MAX+1 result wrong"
@@ -89,7 +93,9 @@ grep -q "overflow .* = 1" <<<"$out" \
     && ok "challenge: UINT128_MAX + 1 overflow=1" \
     || fail "UINT128_MAX+1 overflow flag wrong"
 
+set +e
 out=$(./ofcalc_hard 0xFFFFFFFFFFFFFFFF '*' 0xFFFFFFFFFFFFFFFF)
+set -e
 # (2^64 - 1)^2 = 2^128 - 2^65 + 1 = 0xFFFFFFFFFFFFFFFE0000000000000001
 grep -q "result  = 0xfffffffffffffffe0000000000000001" <<<"$out" \
     && ok "challenge: (2^64-1)^2 has expected low 128 bits" \
@@ -99,7 +105,9 @@ grep -q "overflow .* = 0" <<<"$out" \
     || fail "(2^64-1)^2 overflow flag wrong"
 
 # Borrow chain on subtract: 0 - 1 = -1 in two's complement 128-bit
+set +e
 out=$(./ofcalc_hard 0x0 - 0x1)
+set -e
 grep -q "result  = 0xffffffffffffffffffffffffffffffff" <<<"$out" \
     && ok "challenge: 0 - 1 = all-ones in 128 bits (borrow chain works)" \
     || fail "128-bit 0-1 wrong"
