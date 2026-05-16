@@ -65,11 +65,11 @@ make -C 03-register-inspector test
 - [x] 15 — simd-image-filter (BMP grayscale: scalar / SSE / AVX)
 
 ### Capstones
-- [ ] 01 — tinyvm-jit (x64 JIT via `mmap(PROT_EXEC)`)
-- [ ] 02 — aes-round (AES-128 round: table + AES-NI)
-- [ ] 03 — rop-chain (vuln C target + pwntools exploit)
-- [ ] 04 — shellcode-toolkit (execve / reverse-TCP / staged, NULL-free)
-- [ ] 05 — mini-disassembler (partial x86-64 in pure asm)
+- [x] 01 — tinyvm-jit (x64 JIT via `mmap(PROT_EXEC)`)
+- [x] 02 — aes-round (AES-128 round: table + AES-NI)
+- [x] 03 — rop-chain (vuln C target + pwntools exploit)
+- [x] 04 — shellcode-toolkit (execve / reverse-TCP / staged, NULL-free)
+- [x] 05 — mini-disassembler (partial x86-64 in pure asm)
 
 ## Notes
 
